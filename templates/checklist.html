@@ -1,0 +1,8 @@
+<section id="checklist"><h2>必要資料チェックリスト</h2>
+<p>必要な資料に登録済みの根拠を対応付けます。対象外を除き、未対応のまま提出できません。</p>
+{% for n in needs %}<div class="line"><b class="{{'red' if not n.doc}}">{{'✓' if n.doc else '未対応'}}　{{n.label}}</b>
+{% if edit and not public %}<form class="row" method="post" action="{{base}}/prepare/{{r.id}}">{{hidden()}}<input type="hidden" name="rid" value="{{n.id}}">
+<select name="doc"><option value="">未対応</option>{% for d in docs %}<option value="{{d.id}}" {{'selected' if n.doc==d.id}}>{{d.title}}</option>{% endfor %}</select><button name="op" value="bind">対応を保存</button>{% if u.admin %}<button class="light" name="op" value="drop">要件取消</button>{% endif %}</form>
+{% else %}{% for d in docs if d.id==n.doc %}　{{d.title}}{% endfor %}{% endif %}</div>
+{% else %}<p>個別の指定なし</p>{% endfor %}
+{% if u.admin and edit and not public %}<form class="row" method="post" action="{{base}}/prepare/{{r.id}}">{{hidden('require')}}<input name="label" placeholder="例　直近3か月の議事録" required><button class="light">要件を追加</button></form>{% endif %}</section>

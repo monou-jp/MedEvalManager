@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<div class="row spread pagebar"><a class="no" href="{{base}}/?c={{c.id}}">← 受審状況</a><button hidden class="light no" type="button" data-print>印刷</button></div><h1>{{c.title}}　改善台帳</h1>
+<p>{{today}} 現在　／　{{'締め済み' if closed else '準備中'}}　／　閲覧可能な {{rows|length}} 項目中 {{done}} 件完了</p>
+<div class="report-tabs">
+{% for key,name,n in [('', '全改善',count),('open','未解決',rows|sum(attribute='pending')),('waiting','効果確認待ち',waiting),('late','期限超過',late)] %}
+<a class="{{'current' if show==key}}" href="{{base}}/report/{{c.id}}?show={{key}}">{{name}} <b>{{n}}</b></a>{% endfor %}</div>
+<section><div class="row spread"><h2>指摘と改善　{{tasks|length}} 件</h2><a class="no" href="?show={{show|urlencode}}&csv=tasks">表示中の改善をCSV出力 ↓</a></div>
+{% for t in tasks %}<article class="task"><div class="row spread"><a href="{{base}}/item/{{t.iid}}#actions">#{{t.id}}　{{t.item.code}} {{t.item.title}}</a><em class="{{'s4' if t.verified else 's3' if t.late else 's2'}}">{{t.status}}{{'・期限超過' if t.late}}</em></div>
+<small>{{t.category}}　主担当 {{t.item.dept}}　改善担当 {{t.owner}}　期限 {{t.due}}　{% if t.origin %}元の改善 #{{t.origin}}{% endif %} {% if t.copied %}継承先 {{t.copied}} 件{% endif %}</small>
+<p class="pre">{{t.note}}</p>
+{% if t.report %}<div class="pre"><b>実施報告　</b>{{t.report}}</div>{% endif %}
+{% if t.confirmation %}<div class="pre"><b>効果確認　</b>{{t.confirmation}}　<small>{{t.actor}}　{{t.at}}</small></div>{% elif t.verified %}<small>旧記録の確認内容は項目の操作履歴を参照</small>{% endif %}</article>
+{% else %}<p>選択条件に該当する改善はありません。</p>{% endfor %}</section>
+<section><div class="row spread"><h2>受審前の確認　{{gaps|length}} 項目</h2><a class="no" href="?csv=gaps">要確認一覧をCSV出力 ↓</a></div>
+<p>資料の有無と運用状態を点検します。審査の判定には使えません。提示しない資料を無理に開示する必要はありません。</p>
+{% for r,msg in gaps %}<div class="line"><a href="{{base}}/item/{{r.id}}">{{r.code}}　{{r.title}}</a>　<small>{{r.dept}}　{{r.owner_name or ''}}</small><div>{{msg}}</div></div>{% else %}該当なし{% endfor %}</section>
+{% endblock %}

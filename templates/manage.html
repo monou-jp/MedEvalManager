@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<a href="{{base}}/?c={{c.id}}">← {{c.title}}</a><h1>受審の管理</h1>
+<section><h2>{{'締め済み' if closed else '締め処理'}}</h2><p>準備未完了 {{incomplete}} 項目　／　未解決の改善 {{pending}} 件　 <a href="{{base}}/report/{{c.id}}">改善台帳を開く →</a></p>
+{% if closed %}<div class="alert">{{closed.at}}　{{closed.actor}}　{{closed.note}}</div><p>再開しても閲覧者IDは自動復帰しません。</p>{% else %}<p>締めると項目の編集と自動督促を停止し、この回の審査閲覧者を利用停止にします。未解決の改善は次回登録時に選択してコピーできます。</p>{% endif %}
+<form method="post">{{token()}}<div class="grid"><label>確認のため「{{c.title}}」を入力<input name="confirm" required></label><label>理由・申し送り<input name="note" required></label></div><button name="op" value="{{'open' if closed else 'close'}}">{{'再開する' if closed else 'この受審を締める'}}</button></form></section>
+<section><h2>主担当部署ごとの承認者　方式 {{mode}}</h2><p>指定がない部署は従来どおり事務局が確認できます。方式を変更するには設定済みの経路を解除してください。</p>
+{% for x in routes %}<div class="line row">{{x.dept}}　{% if x.first_uid %}{{x.first_name}}{{'（停止）' if not x.a1}} → {% endif %}{{x.final_name}}{{'（停止）' if not x.a2}}
+{% if not closed %}<form method="post">{{token()}}<input type="hidden" name="dept" value="{{x.dept}}"><button class="light" name="op" value="clear">指定解除</button></form>{% endif %}</div>{% endfor %}
+{% if not closed and deps %}<form method="post" class="row">{{token()}}<label>部署<select name="dept">{% for x in deps %}<option>{{x.dept}}</option>{% endfor %}</select></label>
+{% for k,label in [('first','一次確認者'),('final','最終確認者')] if mode==3 or k=='final' %}<label>{{label}}<select name="{{k}}">{% for u1 in admins %}<option value="{{u1.id}}">{{u1.name}}</option>{% endfor %}</select></label>{% endfor %}<button name="op" value="route">指定を保存</button></form>{% endif %}</section>
+<section><h2>除外した項目</h2>{% for x in excluded %}<div class="line row">{{x.code}} {{x.title}}　{{x.note}}{% if not closed %}<form method="post" action="{{base}}/exclude/{{x.id}}">{{token()}}<input type="hidden" name="rev" value="{{x.rev}}"><button class="light" name="op" value="restore">集計に戻す</button></form>{% endif %}</div>{% else %}除外項目はありません。{% endfor %}</section>{% endblock %}

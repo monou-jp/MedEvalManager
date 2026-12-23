@@ -1,0 +1,2 @@
+{% if not public %}<details><summary>所属・事務局権限の変更</summary><p>変更後は対象者をログアウトします。事務局にはすべての受審と利用者の管理権限があります。異動時はメール通知先も確認してください。</p>
+{% for person in users if not person.viewer and person.id!=u.id %}<form class="row" action="{{base}}/person/{{person.id}}" method="post">{{token()}}<strong>{{person.name}}</strong><input name="dept" aria-label="所属部署" required value="{{person.dept}}"><label><input type="checkbox" name="admin" value="1" {{'checked' if person.admin}}>事務局</label><button class="light">変更</button></form>{% endfor %}</details>{% endif %}

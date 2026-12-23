@@ -1,0 +1,62 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.python-version
+.coverage
+htmlcov/
+.pytest_cache/
+
+# ---- MedEval data (never commit real data) ----
+# The default data directory is ~/.medeval (outside this repository).
+# These patterns guard against a MEDEVAL_DATA folder placed inside the tree.
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.part
+snapshots/
+backup-*.db
+medeval-restore-*/
+history-*.jsonl
+history-*.jsonl.hmac
+data/
+demo-data/
+.medeval/
+
+# ---- Secrets and local configuration ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# ---- Internal notes (handover, status, research) ----
+# Kept locally for development; not published.
+docs/internal/
+# Development rules for AI assistants (local only).
+/AGENTS.md
+
+# ---- Generated release material ----
+# tools/build_preview.py and tools/build_guide.py write here.
+dist/
+*.zip
+
+# ---- Logs ----
+*.log
+logs/
+
+# ---- Editors / OS ----
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

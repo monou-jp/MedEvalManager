@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 脆弱性の報告 / Report a vulnerability
+    url: https://github.com/monou-jp/MedEvalManager/security/advisories/new
+    about: セキュリティ上の問題は公開 Issue ではなくこちらから非公開で報告してください。
+  - name: 商用ライセンスについて / Commercial license
+    url: https://github.com/monou-jp/MedEvalManager/blob/main/LICENSING.md
+    about: AGPL 以外の条件での利用は LICENSING.md を参照してください。

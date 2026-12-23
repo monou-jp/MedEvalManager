@@ -1,0 +1,13 @@
+# 公開デモ（deploy/index.py）用の例。index.py と同じフォルダーに .htaccess として置く。
+# フォルダーの URL（例 /medeval/）を開いたときに index.py を表示する。
+DirectoryIndex index.py
+
+# 任意: index.py 以外のファイルへの直接アクセスを拒否する。
+# サブドメインの直下（例 https://medeval.monou.jp/）に置く場合に推奨。
+# 有効にしたら、トップ・各画面・CSS が表示されることを必ず確認する。
+# <FilesMatch "\.(py|pyc|md|txt|bat|cgi|wsgi|example|key|db)$">
+#   Require all denied
+# </FilesMatch>
+# <Files "index.py">
+#   Require all granted
+# </Files>

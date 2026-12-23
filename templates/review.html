@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block body %}
+<div class="row spread pagebar"><small>審査当日ビュー　／　{{c.kind}}　{{c.version}}</small><button hidden class="light no" type="button" data-print>印刷</button></div><h1>{{c.title}}</h1>
+<section><form class="row no"><input type="search" placeholder="項目番号・部署・資料名で検索" name="key" value="{{term}}"><button>検索</button><a href="{{base}}/review/{{c.id}}">解除</a></form>
+<p>事務局確認済み　{{rows|length}} 項目</p>
+{% for r,docs in rows %}<article><small>{{r.code}}　{{r.dept}}</small><h2>{{r.title}}　<em>自己評価 {{r.grade}}</em></h2>{% if r.reason %}<p class="pre">{{r.reason}}</p>{% endif %}
+{% for d in docs %}<div><a href="{{d.url or base~'/doc/'~d.id}}" target="_blank" rel="noopener noreferrer">{{d.title}} {{'↗' if d.url else '↓'}}</a>　<small>{{d.filename}}</small></div>{% endfor %}</article>
+{% else %}該当する完了項目はありません。{% endfor %}</section>{% endblock %}

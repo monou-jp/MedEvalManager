@@ -1,0 +1,36 @@
+# /etc/systemd/system/medeval.service  (example - adjust before use)
+# Initialize the database once interactively before enabling this unit:
+#   sudo -u medeval env MEDEVAL_DATA=/var/lib/medeval python3 /opt/medeval/app.py
+[Unit]
+Description=MedEval Manager
+After=network.target
+
+[Service]
+Type=simple
+User=medeval
+Group=medeval
+WorkingDirectory=/opt/medeval
+Environment=MEDEVAL_DATA=/var/lib/medeval
+Environment=MEDEVAL_HTTPS=1
+Environment=MEDEVAL_ALLOWED_HOSTS=medeval.example.local
+# If you run a modified version, point the footer link to your published source (AGPL-3.0 section 13).
+#Environment=MEDEVAL_SOURCE_URL=https://example.org/your-medeval-fork
+# Secrets (SMTP password, API key, HMAC key) belong in a root-only EnvironmentFile:
+#EnvironmentFile=/etc/medeval/secrets.env
+ExecStart=/usr/bin/python3 /opt/medeval/app.py --port 8878
+Restart=on-failure
+UMask=0077
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/medeval
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+{% if not public %}<details><summary>受審ごとの承認方式</summary>
+<p>方式1は従来どおりの事務局確認です。方式2は提出者とは別の事務局担当者が確認します。方式3は提出者・一次確認者・最終確認者の3人が必要です。確認待ちがある間は変更できません。</p>
+{% for c in cycles %}<form class="row" method="post" action="{{base}}/rule/{{c.id}}">{{token()}}<strong>{{c.title}}</strong><select name="mode">{% for title in ['1　通常','2　提出者と分離','3　二段階確認'] %}<option value="{{loop.index}}" {{'selected' if policies.get(c.id,1)==loop.index}}>{{title}}</option>{% endfor %}</select><button>方式を保存</button></form>{% endfor %}</details>
+<details><summary>審査閲覧の期限と履歴保存</summary><p>指定日の日本時間終了まで有効です。期限変更後は再ログインが必要です。</p>
+{% for a in users if a.viewer %}<form method="post" class="row" action="{{base}}/expiry/{{a.id}}">{{token()}}<strong>{{a.name}}　受審 #{{a.viewer}}</strong>{{a.until_day or '期限未設定'}}<input type="date" required name="until" value="{{a.until_day or ''}}"><button>期限を変更</button></form>{% endfor %}
+<form method="post" action="{{base}}/history.csv">{{token()}}<button class="light">院内用・全操作履歴 CSV ↓</button></form></details>{% endif %}

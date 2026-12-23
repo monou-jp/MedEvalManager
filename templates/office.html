@@ -1,0 +1,7 @@
+{% if not public %}
+<details id="viewer"><summary>審査当日用の閲覧者を追加</summary><p>選択した受審の完了項目と提示許可された理由・資料を閲覧できます。事前に資料の内容を確認し、終了後は利用停止してください。</p>
+<form method="post" action="{{base}}/office" class="row">{{token()}}<select name="cid" required>{% for c in cycles %}<option value="{{c.id}}">{{c.title}}</option>{% endfor %}</select><input required name="name" placeholder="専用利用者名"><input required type="password" name="pw" minlength="12" placeholder="パスワード 12文字以上"><label>閲覧期限（空欄は翌日末まで）<input type="date" name="until"></label><button name="op" value="viewer">登録</button></form></details>
+<details><summary>メール督促の送信先</summary><p>空欄で解除。管理者がサーバーで定期実行を設定すると、有効な利用者へ通知します。</p>
+{% for x in users if not x.viewer %}<form class="row" action="{{base}}/office" method="post">{{token()}}<input type="hidden" name="uid" value="{{x.id}}"><strong>{{x.name}} ・ {{x.dept}}</strong><input type="email" name="email" value="{{x.email or ''}}" placeholder="通知先メールアドレス"><button name="op" value="contact">保存</button></form>{% endfor %}</details>
+<details><summary>既存の受審名・種別・版・訪問予定日を変更</summary>
+{% for x in cycles %}<form class="row" action="{{base}}/office" method="post">{{token()}}<input type="hidden" name="cid" value="{{x.id}}"><label>受審名<input name="title" required value="{{x.title}}"></label><label>種別<input name="kind" required value="{{x.kind}}"></label><label>版<input name="version" required value="{{x.version}}"></label><label>訪問日<input type="date" name="visit" value="{{x.visit}}"></label><button name="op" value="edit">更新</button></form>{% endfor %}</details>{% endif %}

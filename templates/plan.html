@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block body %}
+<div class="row spread pagebar"><a href="{{base}}/?c={{c.id}}">← {{c.title}}</a><button hidden class="light no" type="button" data-print>印刷</button></div><h1>受審準備 工程表</h1>
+<section><div class="row spread"><b>計画期間と改善期限</b><small>青：準備中　緑：完了　赤：超過　点線：本日　紫：訪問日</small></div>
+<p>項目名から詳細へ移動できます。開始日がない場合は期限のみを示します。訪問予定 {{c.visit or '未定'}}</p>
+<div class="scroll"><table class="gantt"><thead><tr><th>項目 / 改善</th><th>担当</th><th>開始</th><th>期限</th><th><div class="row spread">{{left}} <span>{{right}}</span></div></th></tr></thead>
+<tbody>{% for t in tasks %}<tr><td><a href="{{base}}/item/{{t.i}}">{{t.label}}</a></td><td>{{t.owner}}</td><td>{{t.start or '—'}}</td><td class="{{'red' if t.late}}">{{t.end or '未定'}}</td><td><div class="track"><i style="left:{{mark}}%"></i>{% if visit!=none %}<i class="visit" style="left:{{visit}}%"></i>{% endif %}{% if t.x!=none %}<b class="{{'done' if t.done else 'late' if t.late else ''}}" style="left:{{t.x}}%;width:{{t.w}}%"></b>{% endif %}</div></td></tr>{% endfor %}</tbody></table></div></section>{% endblock %}

@@ -1,0 +1,4 @@
+{% if route %}<p>指定承認者　{% if route.first_name %}{{route.first_name}} → {% endif %}{{route.final_name}}</p>{% endif %}
+{% if closed %}<p class="alert">締め済みの受審です。記録を閲覧できます。</p>{% endif %}
+{% if history %}<details><summary>自己評価の変更履歴　{{history|length}} 件</summary>{% for h in history %}<div class="line"><small>{{h.at}}　{{h.actor}}　{{states[h.state]}}</small><p class="pre">{{h.grade or '未評価'}}　{{h.reason}}</p><div class="pre">{{h.qa}}</div></div>{% endfor %}</details>{% endif %}
+{% if not closed and edit and u.admin and not public %}<details><summary>誤登録した項目を集計から外す</summary><p>情報は保持されます。未解決の改善がある場合は除外できません。受審の管理から復帰できます。</p><form method="post" class="row" action="{{base}}/exclude/{{r.id}}">{{hidden('exclude')}}<input name="note" required placeholder="除外する理由"><button class="light">除外する</button></form></details>{% endif %}

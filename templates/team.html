@@ -1,0 +1,12 @@
+<section class="coord">
+<div class="row spread"><h2>担当と承認</h2><em>方式 {{wf.mode}}　{{['通常','提出者と分離','二段階確認'][wf.mode-1]}}</em></div>
+<div class="row">協力部署　{{wf.teams|join('、') or 'なし'}}　／　担当者　{{wf.owner.name if wf.owner else '未指定'}}{{'（利用停止中）' if wf.owner and not wf.owner.active}}</div>
+{% if wf.sig %}<p>提出　{{wf.sig.submitted or '旧版'}}　{% if wf.mode==3 %}→　一次確認　{{wf.sig.first_name or '未確認'}}　{% endif %}→　最終確認　{{wf.sig.final_name or '未確認'}}</p>{% endif %}
+{% if u.admin and not public %}<details><summary>協力部署・個人担当を変更</summary>
+<form method="post" action="{{base}}/workflow/{{r.id}}">{{hidden('team')}}<label>協力部署（主担当・副担当以外を1行に1部署）<textarea name="deps">{{wf.teams|join('\n')}}</textarea></label><p>登録した部署の全員が、過去の記録・資料を含めて閲覧・編集できます。</p><button>協力部署を保存</button></form>
+<form method="post" class="row" action="{{base}}/workflow/{{r.id}}">{{hidden('owner')}}<select name="uid"><option value="">個人担当を解除</option>{% for p in wf.choices %}<option value="{{p.id}}" {{'selected' if wf.owner and wf.owner.name==p.name}}>{{p.dept}} ／ {{p.name}}</option>{% endfor %}</select><button>担当者を保存</button></form></details>
+{% if r.state==4 %}<form class="release" method="post" action="{{base}}/workflow/{{r.id}}">{{hidden('release')}}<h2>審査当日に提示する内容</h2>
+<p>選択した情報だけが審査当日ビューと提示用ZIPに含まれます。完了した項目の番号・名称・主担当・自己評価は常に表示されます。</p>
+<label><input type="checkbox" name="reason" value="1" {{'checked' if wf.reason_ok}}> 自己評価の理由・実績</label>
+{% for d in docs %}<label><input type="checkbox" name="doc" value="{{d.id}}" {{'checked' if d.id in wf.visible}}> {{d.title}}　<small>{{d.filename or d.url}}</small></label>{% endfor %}
+<button>提示範囲を保存</button>　<a href="{{base}}/review/{{r.cid}}">当日ビューで確認 →</a></form>{% endif %}{% endif %}</section>

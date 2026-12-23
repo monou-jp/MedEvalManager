@@ -1,0 +1,25 @@
+# Normalize text files to LF in the repository.
+* text=auto eol=lf
+
+# Windows launchers must keep CRLF so that cmd.exe runs them reliably.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# CGI gateway must stay LF (a CR in the shebang line breaks execution).
+*.cgi text eol=lf
+deploy/index.py text eol=lf
+*.htaccess text eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.pdf binary
+*.xlsx binary
+*.docx binary
+*.pptx binary
+*.db binary
+
+# Third-party code is excluded from language statistics.
+vendor/** linguist-vendored

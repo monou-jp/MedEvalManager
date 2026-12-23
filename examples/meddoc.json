@@ -1,0 +1,9 @@
+{
+  "cycle": "1",
+  "source": "MedDoc Manager",
+  "code": "評価項目番号",
+  "remote_id": "文書番号",
+  "version": "版",
+  "title": "文書名",
+  "url": "文書URL"
+}
