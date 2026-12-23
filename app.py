@@ -283,7 +283,9 @@ def _hosted_prepare():
 
 def _within(path,root):
     # Path.is_relative_to needs Python 3.9; keep 3.7 compatible for CGI hosts.
+    # Resolve both sides: Windows may give 8.3 short names (RUNNER~1) for one of them.
     path=Path(path).resolve()
+    root=Path(root).resolve()
     return path==root or root in path.parents
 
 def cookie_path():
