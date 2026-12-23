@@ -81,3 +81,11 @@
  }
  poll();setInterval(poll,15000);
 })();
+
+;(() => {
+ // Demo role menu: close when clicking elsewhere or pressing Escape.
+ const menu=document.querySelector('.role-menu');
+ if(!menu)return;
+ document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});
+})();

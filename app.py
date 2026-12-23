@@ -60,6 +60,8 @@ _hosted_secret=b''
 HOSTED_MAX_BYTES=int(os.getenv('MEDEVAL_DEMO_MAX_MB','30'))*1024*1024
 DEMO_ROLES=('admin','nurse','pharmacy','review','mock')
 DEMO_ROLE_LABELS={'admin':'事務局','nurse':'看護部','pharmacy':'薬剤部','review':'審査閲覧','mock':'模擬審査'}
+DEMO_ROLE_NOTES={'admin':'全体の進捗確認・承認・設定','nurse':'部署担当として入力・提出','pharmacy':'別の部署担当の見え方',
+    'review':'審査当日の閲覧専用ID','mock':'模擬審査員の独立採点'}
 SECURE = os.getenv('MEDEVAL_HTTPS') == '1'
 # Optional Host header allow list (comma separated, e.g. "medeval.example.local").
 # Local launches from __main__ restrict this to 127.0.0.1/localhost automatically.
@@ -158,7 +160,7 @@ def date(v):
     return v
 
 def render(template_name,**data):
-    return env.get_template(template_name+'.html').render(version=VERSION,source_url=SOURCE_URL,direct=bool(req.environ.get('med.direct')),hosted=HOSTED,demo_root=req.environ.get('med.demo_root',''),role=req.environ.get('med.direct'),roles=DEMO_ROLE_LABELS,u=user(),demo=DEMO,public=PUBLIC,base=req.environ.get('SCRIPT_NAME','').rstrip('/'),today=now().date().isoformat(),
+    return env.get_template(template_name+'.html').render(version=VERSION,source_url=SOURCE_URL,direct=bool(req.environ.get('med.direct')),hosted=HOSTED,demo_root=req.environ.get('med.demo_root',''),role=req.environ.get('med.direct'),roles=DEMO_ROLE_LABELS,role_notes=DEMO_ROLE_NOTES,u=user(),demo=DEMO,public=PUBLIC,base=req.environ.get('SCRIPT_NAME','').rstrip('/'),today=now().date().isoformat(),
         states=STATES,grades=GRADES,fields=FIELDS,header=HEADER,**data)
 
 @app.hook('before_request')

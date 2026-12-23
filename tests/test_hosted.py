@@ -57,6 +57,11 @@ class Hosted(unittest.TestCase):
         for role in ('admin', 'nurse', 'pharmacy', 'review', 'mock'):
             self.assertIn('href="%s/%s/"' % (SCRIPT, role), page.text)
         self.assertNotIn('別IDで試す', page.text)
+        menu = page.html.select_one('details.role-menu')
+        self.assertIn('表示する立場', menu.select_one('summary').text)
+        self.assertIn('事務局', menu.select_one('summary').text)
+        self.assertEqual(len(menu.select('.role-list a')), 5)
+        self.assertEqual(menu.select_one('a.current')['href'], SCRIPT + '/admin/')
         self.assertIn(SCRIPT + '/admin/style.css', page.text)
         t.get('/admin/style.css')
         t.get('/manual/login', status=404)

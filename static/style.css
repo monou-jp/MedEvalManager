@@ -33,4 +33,17 @@ h1,h2,nav,.grid>*{min-width:0}body{word-break:normal}.task .row a{flex:1;min-wid
 @media (max-width:760px){.steps ol{grid-template-columns:1fr 1fr}.task{flex-direction:column;align-items:flex-start}}
 @media screen{html.dark .steps li.ok{background:#173d33}html.dark .task{color:#e4ebef}html.dark .task:hover{background:#1f3646}}
 .pagebar{margin-bottom:6px}.pagebar [data-print]{margin-left:auto}
-nav a.current{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}details.demo-banner{background:#ffeded;color:#a33142;border:none;box-shadow:none;border-radius:8px;padding:10px 17px;margin-bottom:18px;line-height:1.8}details.demo-banner summary{color:#a33142;font-weight:400}details.demo-banner summary small{color:#a33142;text-decoration:underline}details.demo-banner[open] summary small{display:none}details.demo-banner>div{margin-top:8px}@media screen{html.dark details.demo-banner,html.dark details.demo-banner summary{background:#3a2226;color:#ffc9c9}}
+details.demo-banner{background:#ffeded;color:#a33142;border:none;box-shadow:none;border-radius:8px;padding:10px 17px;margin-bottom:18px;line-height:1.8}details.demo-banner summary{color:#a33142;font-weight:400}details.demo-banner summary small{color:#a33142;text-decoration:underline}details.demo-banner[open] summary small{display:none}details.demo-banner>div{margin-top:8px}@media screen{html.dark details.demo-banner,html.dark details.demo-banner summary{background:#3a2226;color:#ffc9c9}}
+details.role-menu{position:relative;margin:0 0 0 auto;padding:0;border:none;background:none;box-shadow:none;border-radius:0}
+.role-menu summary{list-style:none;display:flex;align-items:center;gap:9px;color:white;background:#ffffff1a;border:1px solid #8fb0bd;border-radius:9px;padding:6px 12px;font-weight:400}
+.role-menu summary::-webkit-details-marker{display:none}.role-menu summary:hover{background:#ffffff2b}
+.role-menu summary span{font-size:12px;color:#b9d3dc}.role-menu summary b{color:white;font-size:14px}.role-menu summary i{font-style:normal;color:#b9d3dc;font-size:12px}
+.role-menu[open] summary i{transform:rotate(180deg)}
+.role-list{position:absolute;right:0;top:calc(100% + 8px);z-index:20;min-width:250px;background:white;color:#18334b;border:1px solid #d3dee5;border-radius:12px;box-shadow:0 12px 28px #0d22333a;padding:8px}
+.role-list p{margin:4px 10px 8px;font-size:12px}
+nav .role-list a{display:block;color:#18334b;padding:8px 10px;border-radius:8px;font-size:14px}nav .role-list a:hover{background:#eef6f6;text-decoration:none}
+nav .role-list a small{display:block;color:#586f80;font-size:12px;margin:0;font-weight:400}
+nav .role-list a.current{background:#e2f3f1}nav .role-list a.current b::after{content:"　表示中";font-size:11px;color:#00776f}
+@media (max-width:760px){details.role-menu{margin-left:0}.role-list{right:auto;left:0}}
+@media screen{html.dark details.role-menu{background:none;border:none}html.dark .role-list{background:#192c3b;border-color:#425667}html.dark nav .role-list a{color:#e1edf5}html.dark nav .role-list a small{color:#a8bccb}html.dark nav .role-list a:hover,html.dark nav .role-list a.current{background:#21394b}}
+@media print{.role-menu{display:none}}
